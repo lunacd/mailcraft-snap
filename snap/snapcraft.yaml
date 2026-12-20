@@ -1,0 +1,53 @@
+name: lunacd-mailcraft
+title: MailCraft
+base: core26
+version: '0.18.0'
+license: Apache-2.0
+icon: gui/io.github.billsecond.mailcraft.png
+summary: an open-source, clean-room mail, calendar and contacts program in pure Rust
+description: |
+  MailCraft is a clean-room reimplementation of the mail client people already know how to use: the ribbon, the folder pane,
+  the message list with its reading pane, conversations, flags, categories, rules, a calendar with recurring meetings, people
+  and to-dos. It is a native, GPU-rendered app (no Electron, no web view), it also runs in a browser tab through WebAssembly,
+  and every action in it is a command that scripts and AI agents can run too.
+
+website:
+  - https://mailcraft.work/
+source-code:
+  - https://github.com/UCSLabs/mailcraft
+  - https://github.com/lunacd/mailcraft-snap
+issues:
+  - https://github.com/lunacd/mailcraft-snap/issues
+contact:
+  - liu.haowen.andy@gmail.com
+
+grade: stable
+confinement: strict
+
+parts:
+  mailcraft:
+    plugin: rust
+    source: https://github.com/UCSLabs/mailcraft.git
+    source-type: git
+    source-tag: v${SNAPCRAFT_PROJECT_VERSION}
+    source-depth: 1
+    override-build: |
+      craftctl default
+      install -Dm644 "${CRAFT_PART_SRC}/packaging/linux/io.github.billsecond.mailcraft.desktop" \
+        "${CRAFT_PART_INSTALL}/usr/share/applications/io.github.billsecond.mailcraft.desktop"
+
+apps:
+  mailcraft:
+    command: mailcraft
+    desktop: usr/share/applications/io.github.billsecond.mailcraft.desktop
+    extensions:
+      - gnome
+    plugs:
+      - home
+      - network
+      - network-bind
+
+  mailcraft-cli:
+    command: mailcraft-cli
+    plugs:
+      - network
