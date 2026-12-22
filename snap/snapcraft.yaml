@@ -46,6 +46,7 @@ apps:
       - home
       - network
       - network-bind
+      - password-manager-service
 
   mailcraft-cli:
     command: mailcraft-cli
